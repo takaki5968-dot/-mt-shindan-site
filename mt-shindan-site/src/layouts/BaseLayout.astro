@@ -32,6 +32,7 @@ const orgSchema = {
   url: SITE_URL,
   // schema.org expects a photo of the business here, not the share card.
   image: new URL("/images/2024/05/IMG_11-scaled-e1716444134963.webp", SITE_URL).href,
+  logo: new URL("/images/logo-mt-512.png", SITE_URL).href,
   telephone: "+81-80-6307-4502",
   priceRange: "初回相談無料",
   description:
@@ -87,7 +88,7 @@ const orgSchema = {
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#3D5C45" />
+  <meta name="theme-color" content="#22356A" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(orgSchema)} />
   <slot name="head" />
   <!-- Google tag (gtag.js) — carried over from the WordPress site so the
@@ -111,24 +112,27 @@ const orgSchema = {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" />
   <style is:global>
     :root {
-      --bg: #F6F4EE;
-      --ink: #242B24;
-      --moss: #3D5C45;
-      --moss-light: #EDF1EA;
+      /* Navy, slate and kinari (生成り) taken from the business card, so the
+         site and the card read as one office. --moss keeps its name because
+         dozens of rules use it; it now holds the card's navy. */
+      --bg: #F6F5F1;
+      --ink: #1E2436;
+      --moss: #22356A;
+      --moss-light: #E9ECF4;
       /* #A97A3F only reached 3.26-3.44:1 against the cream, white and
          gold-light grounds it is used on. This clears 4.5:1 on all of them
          while keeping the same warm gold. Borders use --gold-rule, which can
          stay lighter since rules carry no text. */
-      --gold: #8E6129;
-      --gold-rule: #A97A3F;
-      --gold-light: #F6EDDD;
+      --gold: #74663D;
+      --gold-rule: #B5A77B;
+      --gold-light: #F1EEE3;
       --coral: #B0503A;
-      --line: #DAD5C6;
-      --muted: #6B6656;
+      --line: #D8DCE4;
+      --muted: #5C6273;
       /* Shadows are warm rather than neutral grey, so cards sit on the cream
          ground instead of looking pasted onto it. */
-      --shadow-sm: 0 1px 2px rgba(64, 54, 34, 0.04), 0 2px 8px rgba(64, 54, 34, 0.04);
-      --shadow-md: 0 2px 4px rgba(64, 54, 34, 0.05), 0 12px 28px rgba(64, 54, 34, 0.09);
+      --shadow-sm: 0 1px 2px rgba(30, 40, 70, 0.05), 0 2px 8px rgba(30, 40, 70, 0.05);
+      --shadow-md: 0 2px 4px rgba(30, 40, 70, 0.06), 0 12px 28px rgba(30, 40, 70, 0.10);
       --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     }
     * { box-sizing: border-box; }
@@ -138,12 +142,14 @@ const orgSchema = {
       background: var(--bg);
       color: var(--ink);
       font-family: 'Noto Sans JP', sans-serif;
+      font-size: 17px;
       line-height: 1.8;
       -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3 {
       font-family: 'Shippori Mincho', serif;
       line-height: 1.5;
+      letter-spacing: 0.04em;
       /* Not `balance`: Japanese has no spaces, so balancing line lengths
          splits mid-phrase — 「商工会で9年間 / の経営支援経験」. `pretty` only
          avoids a stranded last line, and auto-phrase below confines breaks
@@ -174,7 +180,7 @@ const orgSchema = {
        page sideways. */
     main a { overflow-wrap: anywhere; }
     a:hover { text-decoration: underline; }
-    img { max-width: 100%; height: auto; border-radius: 8px; }
+    img { max-width: 100%; height: auto; border-radius: 4px; }
     .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
     :focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; border-radius: 4px; }
 
@@ -204,7 +210,7 @@ const orgSchema = {
     }
 
     /* Markdown tables */
-    main table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 20px 0; background: #fff; }
+    main table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 20px 0; background: #fff; }
     main th, main td { border: 1px solid var(--line); padding: 10px 13px; text-align: left; vertical-align: top; }
     main thead th { background: var(--moss-light); font-weight: 700; color: var(--ink); }
     @media (max-width: 640px) {
@@ -212,7 +218,7 @@ const orgSchema = {
          every column into the viewport width. */
       main table { display: block; overflow-x: auto; white-space: normal; }
       main table tbody, main table thead { display: table; width: 100%; min-width: 460px; }
-      main th, main td { padding: 9px 11px; font-size: 14px; }
+      main th, main td { padding: 9px 11px; font-size: 15px; }
     }
 
     /* ---- Full-bleed section bands --------------------------------------
@@ -227,14 +233,19 @@ const orgSchema = {
        background switches down the home page carried no information. The
        band tint is its own, deeper colour now; muted text still clears
        4.5:1 on it (4.71). */
-    .band--tint { background: #E4EBDF; }
-    .band--dark { background: var(--moss); color: #E9EDE6; }
+    .band--tint { background: #E8EBF2; }
+    .band--dark { background: var(--moss); color: #E7E9EF; }
+    /* A page that ends on the contact band runs straight into the footer, so
+       the bottom reads as one navy panel, like the front of the card; the
+       seigaiha strip along the footer's top edge is the only divider. */
+    main:has(> .prose > .band--dark:last-child) + .site-footer { margin-top: 0; }
     .band--dark h2,
     .band--dark h3 { color: #fff; }
     /* Measured on the moss ground: #C6A87B was 3.30:1, #DCC49B 4.41:1.
        #E4CFAA clears 4.5:1. */
-    .band--dark .eyebrow { color: #E4CFAA; }
-    .band--dark h2 { border-left-color: #E4CFAA; }
+    .band--dark .eyebrow { color: #E6E0C8; }
+    /* main .prose prefix: the pages set a navy rule on .prose h2, which would vanish on the navy band. */
+    .band--dark h2, main .prose .band--dark h2 { border-left-color: #E6E0C8; }
     .band--dark a { color: #fff; }
     .band--dark strong { color: #fff; }
     @media (max-width: 640px) { .band { padding: 52px 0; } }
@@ -244,17 +255,17 @@ const orgSchema = {
     .band--dark .contact-actions a {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 14px 28px; border-radius: 999px;
-      font-size: 14.5px; font-weight: 700; white-space: nowrap;
+      font-size: 15.5px; font-weight: 700; white-space: nowrap;
       transition: transform 0.3s var(--ease), background 0.3s var(--ease);
     }
     .band--dark .contact-actions a:hover { text-decoration: none; transform: translateY(-2px); }
     .band--dark .contact-actions a:first-child { background: #fff; color: var(--moss); }
     .band--dark .contact-actions a:last-child { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.55); }
     .band--dark .contact-actions a:last-child:hover { background: rgba(255,255,255,0.12); }
-    .band--dark .contact-note { font-size: 13.5px; color: #C3CFC4; margin: 0; }
+    .band--dark .contact-note { font-size: 14.5px; color: #C3C9D6; margin: 0; }
 
     /* Eyebrow section labels */
-    .eyebrow { display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+    .eyebrow { display: block; font-family: 'Shippori Mincho', serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
 
     /* Hero: text left, portrait right. The portrait is 1177x1766, so left
        unconstrained it renders taller than the viewport on desktop. */
@@ -266,8 +277,8 @@ const orgSchema = {
       margin: 8px 0 12px;
     }
     .hero-body > *:first-child { margin-top: 0; }
-    .hero-eyebrow { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
-    .hero-sub { font-size: 16.5px; color: var(--muted); }
+    .hero-eyebrow { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+    .hero-sub { font-size: 17.5px; color: var(--muted); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 12px; }
 
     /* ---- Standalone CTA in body copy ----------------------------------
@@ -281,7 +292,7 @@ const orgSchema = {
     main .prose p > a[href^="/contact/"]:only-child {
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 48px; padding: 13px 28px; border-radius: 999px;
-      background: var(--moss); color: #fff; font-weight: 700; font-size: 14px;
+      background: var(--moss); color: #fff; font-weight: 700; font-size: 15px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
@@ -293,7 +304,7 @@ const orgSchema = {
 
     .hero-actions a {
       display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 14px; padding: 13px 26px; border-radius: 999px;
+      font-weight: 700; font-size: 15px; padding: 13px 26px; border-radius: 999px;
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
     }
     .hero-actions a:hover { text-decoration: none; transform: translateY(-2px); }
@@ -307,7 +318,7 @@ const orgSchema = {
       background: transparent; color: var(--moss); border: 1px solid var(--moss);
     }
     .hero-body .hero-actions a:last-child:hover { background: var(--moss-light); }
-    .hero-note { font-size: 14px; color: var(--muted); margin: 0; }
+    .hero-note { font-size: 15px; color: var(--muted); margin: 0; }
 
     .hero-figure { margin: 0; }
     .hero-figure img {
@@ -315,7 +326,7 @@ const orgSchema = {
       aspect-ratio: 3 / 4;
       object-fit: cover;
       object-position: center 18%;
-      border-radius: 14px;
+      border-radius: 6px;
       display: block;
       background: var(--moss-light);
     }
@@ -326,11 +337,11 @@ const orgSchema = {
     .hero-figure figcaption strong {
       display: block;
       font-family: 'Shippori Mincho', serif;
-      font-size: 17px;
+      font-size: 18px;
     }
     .hero-figure figcaption span {
       display: block;
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -366,14 +377,14 @@ const orgSchema = {
       aspect-ratio: 3 / 4;
       object-fit: cover;
       object-position: center 18%;
-      border-radius: 14px;
+      border-radius: 6px;
       display: block;
       background: var(--moss-light);
     }
     .profile-figure figcaption { margin-top: 10px; text-align: center; }
-    .profile-figure figcaption strong { display: block; font-family: 'Shippori Mincho', serif; font-size: 16px; }
-    .profile-figure figcaption span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .profile-lead-body > p { font-size: 16.5px; }
+    .profile-figure figcaption strong { display: block; font-family: 'Shippori Mincho', serif; font-size: 17px; }
+    .profile-figure figcaption span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .profile-lead-body > p { font-size: 17.5px; }
     .profile-lead-body > *:first-child { margin-top: 0; }
     @media (max-width: 700px) {
       .profile-lead { grid-template-columns: 1fr; gap: 24px; }
@@ -391,7 +402,7 @@ const orgSchema = {
     .credo .credo-label {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
@@ -416,10 +427,10 @@ const orgSchema = {
     .seminar-meta { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 7px; }
     .seminar-meta li {
       display: grid; grid-template-columns: 76px 1fr; gap: 12px;
-      font-size: 13.5px; line-height: 1.7; margin: 0;
+      font-size: 14.5px; line-height: 1.7; margin: 0;
     }
     .seminar-meta li > span:first-child {
-      color: var(--moss); font-weight: 700; font-size: 12px; padding-top: 2px;
+      color: var(--moss); font-weight: 700; font-size: 13px; padding-top: 2px;
     }
     /* A4 flyers are tall. Side by side they read as evidence; full width
        they take over the page. */
@@ -431,7 +442,7 @@ const orgSchema = {
     .seminar-next { margin-top: 34px; }
     .flyers img {
       width: 100%; max-width: 380px; display: block;
-      border: 1px solid var(--line); border-radius: 8px;
+      border: 1px solid var(--line); border-radius: 4px;
       margin: 0 auto;
     }
 
@@ -451,7 +462,7 @@ const orgSchema = {
       line-height: 1.75; color: var(--ink); margin: 0 0 14px;
       word-break: auto-phrase;
     }
-    .voice-pull footer { font-size: 13px; color: var(--muted); }
+    .voice-pull footer { font-size: 14px; color: var(--muted); }
 
     .voice {
       background: #fff;
@@ -470,26 +481,26 @@ const orgSchema = {
     }
     .voice-meta li {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; letter-spacing: 0.06em;
+      font-size: 12px; letter-spacing: 0.06em;
       color: var(--gold); background: var(--gold-light);
       border: 1px solid var(--gold-rule); border-radius: 999px;
       padding: 4px 13px; margin: 0;
     }
     .voice-before {
       background: var(--moss-light);
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 16px 20px;
       margin: 0 0 26px;
     }
     .voice-before-label {
-      display: block; font-size: 12px; font-weight: 700;
+      display: block; font-size: 13px; font-weight: 700;
       color: var(--moss); margin-bottom: 8px;
     }
     .voice-before ul { margin: 0; padding-left: 1.15em; }
-    .voice-before li { font-size: 15px; margin: 5px 0; }
+    .voice-before li { font-size: 16px; margin: 5px 0; }
     .voice-qa { margin: 0 0 22px; }
     .voice-q {
-      font-size: 13px; font-weight: 700; color: var(--muted);
+      font-size: 14px; font-weight: 700; color: var(--muted);
       margin: 0 0 7px;
     }
     .voice-a {
@@ -503,10 +514,10 @@ const orgSchema = {
       border-top: 1px solid var(--line);
       margin: 26px 0 0; padding-top: 18px;
     }
-    .voice-name strong { font-size: 15px; color: var(--ink); }
-    .voice-name span { font-size: 14px; color: var(--muted); }
+    .voice-name strong { font-size: 16px; color: var(--ink); }
+    .voice-name span { font-size: 15px; color: var(--muted); }
     .voice-consent {
-      font-size: 12px; color: var(--muted);
+      font-size: 13px; color: var(--muted);
       text-align: center; margin: 16px 0 0;
     }
 
@@ -515,7 +526,7 @@ const orgSchema = {
     .trust-badges li {
       display: inline-flex; align-items: center; background: var(--moss-light);
       color: var(--moss); border: 1px solid var(--line); padding: 6px 16px;
-      border-radius: 999px; font-size: 12px; font-weight: 700;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
       transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
     }
     .trust-badges li:hover { transform: translateY(-2px); border-color: var(--moss); }
@@ -523,8 +534,8 @@ const orgSchema = {
     /* Concerns checklist */
     .concerns-list { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 10px; }
     .concerns-list li {
-      background: #fff; border: 1px solid var(--line); border-radius: 10px;
-      padding: 15px 18px; font-size: 16px; font-weight: 700;
+      background: #fff; border: 1px solid var(--line); border-radius: 6px;
+      padding: 15px 18px; font-size: 17px; font-weight: 700;
       box-shadow: var(--shadow-sm);
       transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
     }
@@ -535,7 +546,7 @@ const orgSchema = {
     @media (max-width: 860px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .card-grid { grid-template-columns: 1fr; } }
     .card {
-      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      background: #fff; border: 1px solid var(--line); border-radius: 6px;
       overflow: hidden; display: flex; flex-direction: column; min-width: 0;
       box-shadow: var(--shadow-sm);
       transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
@@ -543,7 +554,7 @@ const orgSchema = {
     .card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
-      border-color: #C7C0AC;
+      border-color: #B9C0CF;
     }
     .card-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--moss-light); }
     .card-media.is-3-2 { aspect-ratio: 3 / 2; }
@@ -553,16 +564,16 @@ const orgSchema = {
     }
     .card:hover .card-media img { transform: scale(1.05); }
     .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .card-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-light); color: var(--gold); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; }
-    .card-tag { display: inline-block; align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--moss); background: var(--moss-light); padding: 3px 10px; border-radius: 999px; }
+    .card-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-light); color: var(--gold); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; }
+    .card-tag { display: inline-block; align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--moss); background: var(--moss-light); padding: 3px 10px; border-radius: 999px; }
     /* The card column is narrow enough that a long service name cannot fit a
        phrase per line; let it fill instead of stranding one. */
-    .card-body h3 { font-size: 17px; margin: 0; font-family: 'Shippori Mincho', serif; word-break: normal; }
-    .card-body p { font-size: 15.5px; color: var(--muted); margin: 0; }
-    .card-body ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--muted); }
+    .card-body h3 { font-size: 18px; margin: 0; font-family: 'Shippori Mincho', serif; word-break: normal; }
+    .card-body p { font-size: 16.5px; color: var(--muted); margin: 0; }
+    .card-body ul { margin: 0; padding-left: 18px; font-size: 15.5px; color: var(--muted); }
     .card-body ul li { margin-bottom: 3px; }
     .card-body > p:last-of-type:not(:last-child) { flex: 0; }
-    .card-link { font-size: 14px; font-weight: 700; margin-top: auto; }
+    .card-link { font-size: 15px; font-weight: 700; margin-top: auto; }
 
     /* How it works timeline */
     .timeline { list-style: none; padding: 0; margin: 32px 0; }
@@ -575,16 +586,16 @@ const orgSchema = {
     }
     .timeline li:hover .step-icon { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--moss); }
     .step-icon img { width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
-    .step-num { display: block; font-family: 'JetBrains Mono', monospace; color: var(--gold); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
-    .step-body h4 { margin: 0 0 4px; font-size: 16px; font-family: 'Shippori Mincho', serif; }
-    .step-body p { margin: 0; font-size: 15.5px; color: var(--muted); }
+    .step-num { display: block; font-family: 'JetBrains Mono', monospace; color: var(--gold); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .step-body h4 { margin: 0 0 4px; font-size: 17px; font-family: 'Shippori Mincho', serif; }
+    .step-body p { margin: 0; font-size: 16.5px; color: var(--muted); }
 
     /* About stat row */
     .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 28px 0; padding: 0; list-style: none; }
     @media (max-width: 640px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
     .stat-row li {
       text-align: center; background: #fff; border: 1px solid var(--line);
-      border-radius: 12px; padding: 22px 8px 18px; position: relative; overflow: hidden;
+      border-radius: 6px; padding: 22px 8px 18px; position: relative; overflow: hidden;
       box-shadow: var(--shadow-sm);
       transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
@@ -601,32 +612,32 @@ const orgSchema = {
       font-size: clamp(22px, 4.2vw, 30px); font-weight: 700; color: var(--moss);
       white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
     }
-    .stat-row .stat-label { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .stat-row .stat-label { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
     /* The -12px pulled the note up into whatever sat above it. That works
        after a list or table, which carry their own bottom margin, but
        .stat-lead has margin-bottom 0 — so on the home page the note was
        overlapping the lead by exactly 12px. Normal spacing, with extra room
        after the lead. */
-    .stat-note { font-size: 13px; color: var(--muted); margin: 6px 0 24px; }
+    .stat-note { font-size: 14px; color: var(--muted); margin: 6px 0 24px; }
     .stat-lead + .stat-note { margin-top: 20px; }
 
     /* Dated notice block */
     .notice {
-      background: var(--gold-light); border-left: 4px solid var(--gold-rule);
+      background: var(--gold-light); border-left: 4px solid var(--moss);
       border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 24px 0;
     }
     .notice.is-warn { background: var(--moss-light); border-left-color: var(--moss); }
     .notice-label {
-      display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px;
       letter-spacing: 0.08em; font-weight: 600; color: var(--gold); margin-bottom: 6px;
     }
     .notice.is-warn .notice-label { color: var(--moss); }
-    .notice p { margin: 0; font-size: 14.5px; }
+    .notice p { margin: 0; font-size: 15.5px; }
 
     /* Subsidy programme list */
     .subsidy-list { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 20px; }
     .subsidy {
-      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      background: #fff; border: 1px solid var(--line); border-radius: 6px;
       padding: 24px 26px; box-shadow: var(--shadow-sm); position: relative;
       /* Grid items default to min-content, which would let the schedule
          table's min-width stretch the whole card past the viewport instead
@@ -634,10 +645,10 @@ const orgSchema = {
       min-width: 0;
       transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
-    .subsidy:hover { border-color: #C7C0AC; box-shadow: var(--shadow-md); }
+    .subsidy:hover { border-color: #B9C0CF; box-shadow: var(--shadow-md); }
     .subsidy.is-featured { border-color: var(--moss); border-width: 2px; }
     .subsidy-flag {
-      display: inline-block; font-size: 11px; font-weight: 700;
+      display: inline-block; font-size: 12px; font-weight: 700;
       background: var(--moss); color: #fff; padding: 3px 12px;
       border-radius: 999px; margin-bottom: 10px;
     }
@@ -647,51 +658,51 @@ const orgSchema = {
       align-items: baseline; justify-content: space-between; margin-bottom: 12px;
     }
     .subsidy-head h3 { font-size: 19px; margin: 0; }
-    .subsidy-head h3 span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .subsidy-head h3 span { font-size: 15px; font-weight: 500; color: var(--muted); }
     .subsidy-cap {
       font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 700;
       color: var(--moss); white-space: nowrap;
     }
-    .subsidy > p { font-size: 15.5px; margin: 0 0 12px; }
+    .subsidy > p { font-size: 16.5px; margin: 0 0 12px; }
     .subsidy-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 16px; }
     .subsidy-tags li {
-      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      font-size: 12.5px; font-weight: 700; color: var(--muted);
       background: var(--bg); border: 1px solid var(--line);
       padding: 3px 10px; border-radius: 999px;
     }
     .subsidy table { margin: 0 0 12px; }
-    .subsidy-note { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.75; }
+    .subsidy-note { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.75; }
 
     /* Pricing table */
     .price-cards { display: grid; gap: 16px; margin: 28px 0; padding: 0; list-style: none; }
-    .price-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+    .price-card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 22px 24px; }
     .price-card.is-featured { border-color: var(--moss); border-width: 2px; }
     .price-card-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-    .price-card h3 { font-size: 17px; margin: 0; }
+    .price-card h3 { font-size: 18px; margin: 0; }
     .price-tag { font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 700; color: var(--moss); white-space: nowrap; }
-    .price-tag small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 2px; }
-    .price-card p { font-size: 15.5px; color: var(--muted); margin: 0 0 10px; }
-    .price-card ul { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+    .price-tag small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+    .price-card p { font-size: 16.5px; color: var(--muted); margin: 0 0 10px; }
+    .price-card ul { margin: 0; padding-left: 20px; font-size: 14.5px; color: var(--muted); }
     .price-card li { margin-bottom: 4px; }
-    .price-badge { display: inline-block; font-size: 11px; font-weight: 700; background: var(--gold-light); color: var(--gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .price-badge { display: inline-block; font-size: 12px; font-weight: 700; background: var(--gold-light); color: var(--gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
 
     /* Credentials list */
     .credentials-list { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 10px; }
-    .credentials-list li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
-    .credentials-list strong { display: block; font-size: 15px; }
-    .credentials-list span { display: block; font-size: 14.5px; color: var(--muted); margin-top: 2px; }
+    .credentials-list li { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+    .credentials-list strong { display: block; font-size: 16px; }
+    .credentials-list span { display: block; font-size: 15.5px; color: var(--muted); margin-top: 2px; }
 
     /* FAQ */
     .faq-list { margin: 24px 0; display: flex; flex-direction: column; gap: 10px; }
     .faq-list details {
-      background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+      background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
-    .faq-list details:hover { border-color: #C7C0AC; }
+    .faq-list details:hover { border-color: #B9C0CF; }
     .faq-list details[open] { box-shadow: var(--shadow-md); border-color: var(--moss); }
     .faq-list summary {
-      padding: 16px 18px; font-weight: 700; font-size: 15px; cursor: pointer;
+      padding: 16px 18px; font-weight: 700; font-size: 16px; cursor: pointer;
       list-style: none; display: flex; gap: 10px; align-items: flex-start;
       transition: color 0.25s var(--ease);
     }
@@ -711,7 +722,7 @@ const orgSchema = {
       from { opacity: 0; transform: translateY(-6px); }
       to { opacity: 1; transform: none; }
     }
-    .faq-answer { padding: 17px 18px; font-size: 15.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+    .faq-answer { padding: 17px 18px; font-size: 16.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
     .faq-answer::before { content: "A"; font-family: 'JetBrains Mono', monospace; color: var(--moss); font-weight: 700; flex-shrink: 0; }
     .faq-answer p { margin: 0; }
 
@@ -734,7 +745,7 @@ const orgSchema = {
       .mobile-cta a {
         display: flex; align-items: center; justify-content: center; gap: 6px;
         padding: 13px 10px; border-radius: 999px;
-        font-size: 14px; font-weight: 700; text-align: center;
+        font-size: 15px; font-weight: 700; text-align: center;
       }
       .mobile-cta a:hover { text-decoration: none; }
       .mobile-cta .call { background: #fff; color: var(--moss); border: 1.5px solid var(--moss); }
@@ -750,8 +761,11 @@ const orgSchema = {
     }
     .site-header.is-scrolled { box-shadow: var(--shadow-sm); background: rgba(255, 255, 255, 0.96); }
     .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
-    .logo { font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; color: var(--ink); white-space: nowrap; }
-    .site-nav { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 19px; letter-spacing: 0.08em; color: var(--moss); white-space: nowrap; }
+    .logo img { width: 36px; height: 36px; flex: none; }
+    /* Narrow phones: the mark, the name and the menu button share one row. */
+    @media (max-width: 400px) { .logo { font-size: 16px; gap: 8px; letter-spacing: 0.04em; } .logo img { width: 30px; height: 30px; } }
+    .site-nav { display: flex; align-items: center; gap: 20px; font-size: 15px; }
     .site-nav a { white-space: nowrap; }
     .nav-cta { background: var(--moss); color: #fff; padding: 8px 16px; border-radius: 999px; }
     .nav-cta:hover { text-decoration: none; opacity: 0.9; }
@@ -781,11 +795,11 @@ const orgSchema = {
     .nav-menu {
       display: none; position: absolute; top: calc(100% + 15px); left: 50%;
       transform: translateX(-50%); min-width: 212px; flex-direction: column;
-      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      background: #fff; border: 1px solid var(--line); border-radius: 6px;
       box-shadow: var(--shadow-md); padding: 8px; z-index: 60;
     }
     .nav-menu.is-open { display: flex; }
-    .nav-menu a { padding: 9px 14px; border-radius: 8px; color: var(--ink); }
+    .nav-menu a { padding: 9px 14px; border-radius: 4px; color: var(--ink); }
     .nav-menu a:hover { background: var(--moss-light); color: var(--moss); text-decoration: none; }
     .nav-menu-label { display: none; }
 
@@ -818,10 +832,10 @@ const orgSchema = {
       }
       .nav-menu-label {
         display: block; padding: 13px 24px 3px; border-top: 1px solid var(--line);
-        font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted);
+        font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted);
       }
       .nav-menu a {
-        padding: 9px 24px 9px 36px; border-top: none; border-radius: 0; font-size: 13px;
+        padding: 9px 24px 9px 36px; border-top: none; border-radius: 0; font-size: 14px;
       }
       .nav-menu a:last-child { padding-bottom: 14px; }
     }
@@ -840,40 +854,50 @@ const orgSchema = {
       .card-link { padding: 4px 0; }
       .hero-note, .stat-lead, .subsidy-note, .stat-note,
       .card-body p, .concerns-list li, .faq-answer p {
-        font-size: 15px;
+        font-size: 16px;
       }
       .footer-col a {
         display: inline-flex; align-items: center; min-height: 44px;
-        font-size: 14px;
+        font-size: 15px;
       }
-      .footer-col span { font-size: 13.5px; }
+      .footer-col span { font-size: 14.5px; }
       .footer-col { gap: 0; }
-      .site-footer { font-size: 13.5px; }
+      .site-footer { font-size: 14.5px; }
     }
     /* Two sentences, one per line. Leaving them to flow made the break
        land wherever the column width put it — 「段階のご相談 / でも、」 at
        the width this sits at. Blocking each sentence fixes the break at
        the full stop, and on a phone each one wraps at a 文節 instead. */
     .stat-lead {
-      text-align: center; font-size: 15px; line-height: 1.9;
+      text-align: center; font-size: 16px; line-height: 1.9;
       max-width: 34em; margin: 24px auto 0;
     }
     .stat-lead span { display: block; }
 
-    .site-footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 40px 0 32px; font-size: 13px; color: var(--muted); }
+    .site-footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 40px 0 32px; font-size: 14px; color: var(--muted); }
     .footer-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 28px 40px; align-items: start; margin-bottom: 28px; }
     .footer-col { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-    .footer-col-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
+    .footer-col-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
     .footer-col a { color: var(--muted); }
     .footer-social { display: flex; gap: 16px; }
     .footer-social a { color: var(--muted); }
-    .footer-bottom { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; font-size: 12px; }
+    .footer-bottom { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; font-size: 13px; }
+    /* Navy like the front of the business card, with its seigaiha as a strip
+       along the top. Colours are set here, after the light defaults above. */
+    .site-footer { position: relative; background: var(--moss); color: #C9CFDD; border-top: 0; padding-top: 64px; }
+    .site-footer::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 24px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Crect width='48' height='24' fill='%2322356A'/%3E%3Cg fill='%2322356A' stroke='%23FFFFFF' stroke-width='3'%3E%3Ccircle cx='0' cy='0' r='22.5'/%3E%3Ccircle cx='0' cy='0' r='16.5'/%3E%3Ccircle cx='0' cy='0' r='10.5'/%3E%3Ccircle cx='0' cy='0' r='4.5'/%3E%3Ccircle cx='48' cy='0' r='22.5'/%3E%3Ccircle cx='48' cy='0' r='16.5'/%3E%3Ccircle cx='48' cy='0' r='10.5'/%3E%3Ccircle cx='48' cy='0' r='4.5'/%3E%3Ccircle cx='24' cy='12' r='22.5'/%3E%3Ccircle cx='24' cy='12' r='16.5'/%3E%3Ccircle cx='24' cy='12' r='10.5'/%3E%3Ccircle cx='24' cy='12' r='4.5'/%3E%3Ccircle cx='0' cy='24' r='22.5'/%3E%3Ccircle cx='0' cy='24' r='16.5'/%3E%3Ccircle cx='0' cy='24' r='10.5'/%3E%3Ccircle cx='0' cy='24' r='4.5'/%3E%3Ccircle cx='48' cy='24' r='22.5'/%3E%3Ccircle cx='48' cy='24' r='16.5'/%3E%3Ccircle cx='48' cy='24' r='10.5'/%3E%3Ccircle cx='48' cy='24' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .site-footer .footer-col-label { color: #fff; }
+    .site-footer .footer-col a, .site-footer .footer-social a, .site-footer a { color: #DCE1EB; }
+    .site-footer .footer-bottom { border-top-color: rgba(255, 255, 255, 0.18); }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="/" class="logo">前貴棋中小企業診断士事務所</a>
+      <a href="/" class="logo"><img src="/images/logo-mt.png" width="36" height="36" alt="" />前貴棋中小企業診断士事務所</a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
         <span></span><span></span><span></span>
       </button>
