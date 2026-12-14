@@ -2,7 +2,7 @@
 title: "HOME"
 slug: "home-2"
 date: "2026-03-01 23:12:37"
-updated: "2026-10-30"
+updated: "2026-12-15"
 ---
 
 <section class="band">
@@ -11,7 +11,7 @@ updated: "2026-10-30"
 <div class="hero">
 <div class="hero-body">
 <h1 class="hero-eyebrow">山口県の中小企業診断士｜前貴棋事務所</h1>
-<p class="hero-catch">補助金・経営計画・売上改善。</p>
+<p class="hero-catch">補助金・経営計画・お店の発信。</p>
 <p class="hero-title">「何から相談すればいい？」から、一緒に整理します。</p>
 <p class="hero-sub">山口県の小規模事業者を支援する、元・商工会の中小企業診断士（経営コンサルタント）です。経営指導員として9年、2023年の独立後も継続して、通算12年以上にわたり地域の事業者の相談を受け続けてきました。</p>
 <p class="hero-actions"><a href="/contact/">30分無料相談を申し込む →</a><a href="#サービス内容">相談できる内容を見る</a></p>
@@ -47,7 +47,7 @@ updated: "2026-10-30"
 
 <p class="stat-lead"><span>商工会の窓口と、独立後の現場。どちらも経験しています。</span><span>まだ整理できていない段階でも、そのまま受け止められます。</span></p>
 
-<p class="stat-note">※数え方：<strong>経営相談歴</strong>は、周防大島町商工会での9年間（補助員2年・経営指導員7年）と、2023年の独立以降を合わせた通算です。<strong>年間の経営相談対応</strong>は、商工会および山口県よろず支援拠点での相談対応を含みます。<strong>補助金の採択支援</strong>は、申請を支援し採択に至った案件の累計です。<strong>セミナー・研修の登壇</strong>は、全4回の連続講座などを1件として数えたシリーズ数で、うち21件の内訳を<a href="/seminar/">セミナー・研修講師のご依頼</a>に掲載しています。</p>
+<p class="stat-note">※数え方：<strong>経営相談歴</strong>は、周防大島町商工会での9年間（補助員2年・経営指導員7年）と、2023年の独立以降を合わせた通算です。<strong>年間の経営相談対応</strong>は、商工会および山口県よろず支援拠点での相談対応を含みます。<strong>補助金の採択支援</strong>は、申請を支援し採択に至った案件の累計です。<strong>セミナー・研修の登壇</strong>は、全4回の連続講座などを1件として数えたシリーズ数で、うち24件の内訳を<a href="/seminar/">セミナー・研修講師のご依頼</a>に掲載しています。</p>
 
 </div>
 </section>
@@ -62,9 +62,9 @@ updated: "2026-10-30"
 <ul class="concerns-list">
 <li>✔ 補助金を活用したいが、手続きが難しく感じる</li>
 <li>✔ 経営計画を作るよう言われたが書き方がわからない</li>
+<li>✔ Googleマップのお店の情報が古いまま、Instagramも続かない</li>
+<li>✔ 事務作業に時間を取られて、本業に使う時間が足りない</li>
 <li>✔ 売上はあるのに利益が残らない</li>
-<li>✔ 数字や資金繰りに不安がある</li>
-<li>✔ 気軽に相談できる専門家がいない</li>
 <li>✔ 何から相談してよいかわからない</li>
 </ul>
 
@@ -80,50 +80,40 @@ updated: "2026-10-30"
 <section class="band">
 <div class="wrap">
 
-<p class="eyebrow">Why choose us</p>
-
-## 選ばれる3つの理由
-
-<ul class="card-grid" style="--cols:3;">
-<li class="card">
-<div class="card-media"><img src="/images/2026/07/PKU4161360PAR58401_TP_V.webp" alt="経営相談の様子" loading="lazy" decoding="async" /></div>
-<div class="card-body">
-<span class="card-num">01</span>
-<h3>元・商工会の経営指導員。現場歴12年超</h3>
-<p>商工会で9年、独立後も3年以上、小規模事業者・個人事業主の相談に応じ続けています。支援する側の内側を知っているからこそ、公的窓口で何ができて何ができないかも含めてご案内できます。</p>
-</div>
-</li>
-<li class="card">
-<div class="card-media"><img src="/images/2026/07/kaigiPAKE9187_TP_V.webp" alt="補助金書類の作成" loading="lazy" decoding="async" /></div>
-<div class="card-body">
-<span class="card-num">02</span>
-<h3>補助金だけで終わらない支援</h3>
-<p>申請書作成だけでなく、経営改善や売上向上につながる計画づくりをサポートします。持続化補助金・ものづくり補助金など多数の採択支援実績があります。</p>
-</div>
-</li>
-<li class="card">
-<div class="card-media"><img src="/images/2026/07/PKU4151345PAR58348_TP_V.webp" alt="わかりやすい説明" loading="lazy" decoding="async" /></div>
-<div class="card-body">
-<span class="card-num">03</span>
-<h3>専門用語を使わない分かりやすい説明</h3>
-<p>財務や経営が苦手な方にも理解しやすい形で、一緒に整理していきます。拠点は柳井市で、山口市・宇部市・下関市・周南市・岩国市・周防大島町をはじめ山口県全域に伺います。県外へも交通費の実費をご負担いただければ伺い、オンラインでのご相談は全国から承ります。</p>
-</div>
-</li>
-</ul>
-
 <p class="eyebrow">Services</p>
 
 ## サービス内容
 
-経営の入口から出口まで、ワンストップでサポートします。
+いま力を入れているのは、お店の発信と、AIを使った事務作業の効率化です。補助金や経営計画のご相談も、これまでどおりお受けしています。
 
-<ul class="card-grid" style="--cols:4;">
+<ul class="card-grid" style="--cols:2;">
+<li class="card">
+<div class="card-media"><img src="/images/2026/07/ogasuta458A7822_TP_V.webp" alt="お店の発信伴走" loading="lazy" decoding="async" /></div>
+<div class="card-body">
+<span class="card-tag">GOOGLE MAP・INSTAGRAM</span>
+<h3>お店の発信伴走</h3>
+<p>Googleマップのお店の情報とInstagramの発信を、3か月いっしょに続けます。1か月目にお店の写真を撮り、ネタ出し・下書きの添削・数字の振り返りまで。投稿はお店の方が行います。伴走は月2万円から（税別）。</p>
+<a class="card-link" href="/hasshin-support/">詳細を見る →</a>
+</div>
+</li>
+<li class="card">
+<div class="card-media"><img src="/images/2026/07/21830aIMGL00331942_TP_V.webp" alt="AI導入支援" loading="lazy" decoding="async" /></div>
+<div class="card-body">
+<span class="card-tag">AI</span>
+<h3>AI導入支援</h3>
+<p>月に1回うかがい、御社のパソコンと実際の書類を使って、作業をひとつずつAIに置き換えます。まずは業務の棚卸し（3時間・3万円、税別）から。ツールの販売はしません。</p>
+<a class="card-link" href="/ai-support/">詳細を見る →</a>
+</div>
+</li>
+</ul>
+
+<ul class="card-grid" style="--cols:3;">
 <li class="card">
 <div class="card-media"><img src="/images/2026/07/kaigiPAKE9187_TP_V.webp" alt="補助金申請支援" loading="lazy" decoding="async" /></div>
 <div class="card-body">
 <span class="card-tag">SUBSIDY</span>
 <h3>補助金申請支援</h3>
-<p>持続化補助金、新事業進出・ものづくり商業サービス補助金、省力化投資補助金など、事業に最適な制度を選定し、事業計画書の作成から申請手続きまでサポートします。</p>
+<p>持続化補助金、新事業進出・ものづくり商業サービス補助金、省力化投資補助金など、事業に合った制度を選び、事業計画書の作成から申請手続きまでサポートします。</p>
 <a class="card-link" href="/subsidy-support/">詳細を見る →</a>
 </div>
 </li>
@@ -132,17 +122,8 @@ updated: "2026-10-30"
 <div class="card-body">
 <span class="card-tag">CONSULTING</span>
 <h3>経営計画策定支援</h3>
-<p>現状分析から課題整理、数値計画の策定まで。「経営の羅針盤」となる事業計画を、経営者の方と一緒に作り上げます。</p>
+<p>現状分析から課題整理、数値計画の策定まで。金融機関への説明にも、日々の判断にも使える事業計画を、経営者の方と一緒に作ります。</p>
 <a class="card-link" href="/business-plan/">詳細を見る →</a>
-</div>
-</li>
-<li class="card">
-<div class="card-media"><img src="/images/2026/07/21830aIMGL00331942_TP_V.webp" alt="マーケティング支援" loading="lazy" decoding="async" /></div>
-<div class="card-body">
-<span class="card-tag">MARKETING</span>
-<h3>マーケティング支援</h3>
-<p>売上向上・集客改善に向けたマーケティング戦略の立案・実行支援。SNS活用やLINE公式など、デジタルマーケティングにも対応します。</p>
-<a class="card-link" href="/marketing-support/">詳細を見る →</a>
 </div>
 </li>
 <li class="card">
@@ -150,7 +131,7 @@ updated: "2026-10-30"
 <div class="card-body">
 <span class="card-tag">SEMINAR</span>
 <h3>セミナー・研修講師</h3>
-<p>創業サポート講座や経営改善セミナーなど、各種セミナーの講師として登壇します。生成AI・デジタル活用のセミナーも好評実施中。商工会・支援機関からの講師依頼を承っています。</p>
+<p>創業サポート講座や経営改善セミナーなど、各種セミナーの講師として登壇します。生成AI・デジタル活用のセミナーも行っています。商工会・支援機関からの講師依頼を承っています。</p>
 <a class="card-link" href="/seminar/">講師依頼について見る →</a>
 </div>
 </li>
@@ -161,36 +142,6 @@ updated: "2026-10-30"
 
 <section class="band band--paper">
 <div class="wrap">
-
-<p class="eyebrow">Case Studies</p>
-
-## 支援事例（一例）
-
-<ul class="card-grid" style="--cols:3;">
-<li class="card">
-<div class="card-media is-3-2"><img src="/images/2026/07/ogasuta458A7822_TP_V.webp" alt="飲食業" loading="lazy" decoding="async" /></div>
-<div class="card-body">
-<h3>飲食業</h3>
-<p>補助金活用による店舗改善で集客力向上</p>
-</div>
-</li>
-<li class="card">
-<div class="card-media is-3-2"><img src="/images/2026/07/pakuphoto39908PAR57370_TP_V.webp" alt="建設業" loading="lazy" decoding="async" /></div>
-<div class="card-body">
-<h3>建設業</h3>
-<p>資金繰り整理により経営不安を解消</p>
-</div>
-</li>
-<li class="card">
-<div class="card-media is-3-2"><img src="/images/2026/07/PK-PAUI8335_TP_V.webp" alt="小売業" loading="lazy" decoding="async" /></div>
-<div class="card-body">
-<h3>小売業</h3>
-<p>販路開拓支援により売上増加</p>
-</div>
-</li>
-</ul>
-
-※守秘義務のため内容は一部調整しています。
 
 <p class="eyebrow">Client Voice</p>
 
@@ -246,7 +197,15 @@ updated: "2026-10-30"
 
 2023年に独立し、いまは柳井市を拠点に経営コンサルタントとして活動しています。独立してからも、経営相談の現場を離れたことはありません。専門家派遣、月次での訪問支援、補助金の申請支援、経営革新計画の策定支援と、日々事業者の方と向き合っています。2024年からは山口県よろず支援拠点のコーディネーターも務めており、**通算12年以上、経営相談を受け続けています。**
 
-商工会勤務時代、多くの事業者の方が「相談できる相手がいない」「数字が苦手で不安」という悩みを抱えていることを実感しました。経営は一人で抱えるものではありません。地域で頑張る事業者の皆様に寄り添い、一緒に考え、実行していく支援を大切にしています。
+商工会勤務時代、多くの事業者の方が「相談できる相手がいない」「数字が苦手で不安」という悩みを抱えていることを実感しました。経営は一人で抱えるものではありません。地域で頑張る事業者の皆様に寄り添い、一緒に考え、実行していく支援を大切にしています。専門用語はなるべく使わず、財務や経営が苦手な方にも分かる言葉でお話しします。
+
+拠点は柳井市で、山口市・宇部市・下関市・周南市・岩国市・周防大島町をはじめ山口県全域に伺います。県外へも交通費の実費をご負担いただければ伺い、オンラインでのご相談は全国から承ります。
+
+<ul class="credentials-list">
+<li><strong>中小企業診断士</strong><span>一般社団法人 山口県中小企業診断協会 所属</span></li>
+<li><strong>認定経営革新等支援機関</strong><span>2025年2月認定</span></li>
+<li><strong>山口県よろず支援拠点コーディネーター</strong><span>令和6年度〜 就任</span></li>
+</ul>
 
 [30分無料相談を申し込む →](/contact/)
 
@@ -303,16 +262,6 @@ updated: "2026-10-30"
 <section class="band band--paper">
 <div class="wrap">
 
-<p class="eyebrow">Credentials</p>
-
-## 実績・資格
-
-<ul class="credentials-list">
-<li><strong>中小企業診断士</strong><span>一般社団法人 山口県中小企業診断協会 所属</span></li>
-<li><strong>認定経営革新等支援機関</strong><span>2025年2月認定</span></li>
-<li><strong>山口県よろず支援拠点コーディネーター</strong><span>令和6年度〜 就任</span></li>
-</ul>
-
 <p class="eyebrow">FAQ</p>
 
 ## よくあるご質問
@@ -320,7 +269,7 @@ updated: "2026-10-30"
 <div class="faq-list">
 <details>
 <summary>本当に初回相談は無料ですか？あとから請求されませんか？</summary>
-<div class="faq-answer"><p>初回30分のご相談は無料です。この段階で費用が発生することはありません。正式なご依頼をいただく前に、必ずお見積りをご提示します。持続化補助金の申請支援は5万円、経営顧問は月5万円から（いずれも税別）で、詳しくは<a href="/pricing/">料金のご案内</a>に掲載しています。金額にご納得いただけない場合は、お断りいただいて構いません。</p></div>
+<div class="faq-answer"><p>初回30分のご相談は無料です。この段階で費用が発生することはありません。正式なご依頼をいただく前に、必ずお見積りをご提示します。持続化補助金の申請支援は5万円、お店の発信伴走は月2万円から、経営顧問は月5万円から（いずれも税別）で、詳しくは<a href="/pricing/">料金のご案内</a>に掲載しています。金額にご納得いただけない場合は、お断りいただいて構いません。</p></div>
 </details>
 
 <details>
