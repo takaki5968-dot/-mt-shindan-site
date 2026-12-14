@@ -1,4 +1,7 @@
 ---
+import LineCta from "../components/LineCta.astro";
+import { LINE_URL } from "../config/line";
+
 interface Props {
   title: string;
   description?: string;
@@ -948,6 +951,7 @@ const orgSchema = {
           <span>所在地：山口県柳井市</span>
           <a href="tel:08063074502">080-6307-4502</a>
           <span>受付：平日 9:00〜18:00</span>
+          <a href={LINE_URL} target="_blank" rel="noopener" data-line-cta="footer">LINE友だち追加</a>
           <div class="footer-social">
             <a href="https://www.facebook.com/takakimae672" target="_blank" rel="noopener noreferrer">Facebook</a>
             <a href="https://www.instagram.com/takaki_mae/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -960,6 +964,8 @@ const orgSchema = {
       </div>
     </div>
   </footer>
+  {/* The contact page already shows the LINE box above its form. */}
+  {!Astro.url.pathname.startsWith("/contact") && <LineCta variant="float" />}
   <div class="mobile-cta">
     <a class="call" href="tel:08063074502">電話で相談</a>
     <a class="consult" href="/contact/">30分無料相談</a>

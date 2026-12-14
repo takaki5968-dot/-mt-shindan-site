@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LineCta from "../components/LineCta.astro";
 const crumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -22,6 +23,8 @@ const crumbs = {
       <p class="intro-main">初回30分の無料相談です。<br />営業目的のご連絡は行いません。</p>
       <p class="intro-sub">「まだ依頼するか決めていない」という段階でも大丈夫です。<br />現状整理だけでも歓迎しています。<br />山口県外からのご相談も承っています。オンラインのほか、ご希望があれば訪問も可能です。</p>
     </div>
+
+    <LineCta />
 
     <form id="contact-form">
       <input type="hidden" name="access_key" value="af363103-062d-4b58-b2e7-652fc7edaf08" />

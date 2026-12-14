@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LineCta from "../../components/LineCta.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -228,6 +229,7 @@ const breadcrumbSchema = {
     <article class="prose">
       <Content />
     </article>
+    <LineCta />
 
     {(newer || older) && (
       <nav class="post-nav" aria-label="前後の記事">

@@ -1,0 +1,67 @@
+---
+import { LINE_URL } from "../config/line";
+
+interface Props {
+  variant?: "inline" | "float";
+}
+const { variant = "inline" } = Astro.props;
+---
+{variant === "float" ? (
+  <a class="line-float" href={LINE_URL} target="_blank" rel="noopener" data-line-cta="float">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.62 1.58 4.94 4.03 6.4-.12.86-.5 2.36-1.57 3.6 0 0 2.56-.2 4.66-1.86.93.22 1.89.36 2.88.36 5.52 0 10-3.58 10-8S17.52 3 12 3z" /></svg>
+    LINEで相談
+  </a>
+) : (
+  <aside class="line-cta" aria-label="LINEでのご相談">
+    <p class="line-cta-lead">お問い合わせはLINEでもどうぞ</p>
+    <a class="line-cta-btn" href={LINE_URL} target="_blank" rel="noopener" data-line-cta="inline">LINEで相談する</a>
+    <p class="line-cta-note">友だち追加後、トークにそのままご質問を送ってください</p>
+  </aside>
+)}
+
+<style>
+  .line-cta {
+    margin: 32px 0;
+    padding: 20px 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-align: center;
+  }
+  .line-cta-lead { margin: 0 0 12px; font-weight: 700; color: var(--ink); }
+  .line-cta-btn, .line-float {
+    background: #06c755; color: #fff; font-weight: 700; text-decoration: none;
+    border-radius: 999px; transition: background 0.2s;
+  }
+  .line-cta-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 28px; }
+  .line-cta-btn:hover, .line-float:hover { background: #05b04b; text-decoration: none; color: #fff; }
+  .line-cta-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* Phones and small tablets only. Below 640px the site's own call/consult
+     bar is pinned to the bottom, so the button sits just above it. */
+  .line-float { display: none; }
+  @media (max-width: 768px) {
+    .line-float {
+      display: inline-flex; align-items: center; gap: 6px;
+      position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 55;
+      padding: 10px 16px; font-size: 15px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+  }
+  @media (max-width: 640px) {
+    .line-float { bottom: calc(90px + env(safe-area-inset-bottom)); }
+  }
+</style>
+
+<script>
+  // One listener for every LINE link on the page. Analytics is optional, so a
+  // missing tag never stops the link from opening.
+  document.addEventListener("click", (e) => {
+    const link = (e.target as Element | null)?.closest<HTMLElement>("[data-line-cta]");
+    if (!link) return;
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") {
+      gtag("event", "line_click", { position: link.dataset.lineCta });
+    }
+  });
+</script>
