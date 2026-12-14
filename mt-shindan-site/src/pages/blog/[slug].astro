@@ -129,6 +129,12 @@ const SERVICE_BY_SLUG: Record<string, { href: string; name: string; pitch: strin
   "marketing-support": SERVICE_BY_CATEGORY["経営のヒント"],
   seminar: SERVICE_BY_CATEGORY["セミナー・登壇"],
   "ai-support": AI_SERVICE,
+  "hasshin-support": {
+    href: "/hasshin-support/",
+    name: "お店の発信伴走",
+    pitch:
+      "Googleマップとインスタの発信を、3か月かけて一緒に続けます。投稿は代行せず、ネタ出し・下書きの添削・数字の振り返りまで。始めるのは発信の棚卸し2万円からです。",
+  },
 };
 
 const named = entry.data.service ? SERVICE_BY_SLUG[entry.data.service] : undefined;
@@ -149,6 +155,7 @@ const service =
 const TOPIC_BY_HREF: Record<string, string> = {
   "/subsidy-support/": "subsidy",
   "/ai-support/": "ai",
+  "/hasshin-support/": "marketing",
   "/business-plan/": "plan",
   "/marketing-support/": "marketing",
   "/seminar/": "seminar",

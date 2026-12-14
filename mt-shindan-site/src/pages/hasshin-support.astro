@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Rendered by its own route rather than [slug].astro so the content can use
+// full-bleed bands instead of a single .wrap column.
+const pages = await getCollection("pages");
+const entry = pages.find((p) => p.data.slug === "hasshin-support")!;
+const { Content } = await render(entry);
+
+// Mirrors the FAQ rendered on this page (src/content/pages/hasshin-support.md).
+// Keep both in sync — the markup has to match the visible answers.
+const faqs = [
+  {
+    "q": "投稿を全部お願いすることはできますか？",
+    "a": "できません。この伴走は、お店の方が自分で投稿を続けられるようになるためのものです。ネタ出しや下書きの添削はこちらで一緒にやるので、投稿にかかる時間は月に数時間ほどを見込んでください。"
+  },
+  {
+    "q": "棚卸しだけでもお願いできますか？",
+    "a": "できます。2万円（税別）です。3か月でやることの案をお渡しして、そこで終わりにしていただいて構いません。"
+  },
+  {
+    "q": "写真の撮影だけをお願いできますか？",
+    "a": "撮影は伴走の1か月目にだけ行っています。撮った写真をどこにどう載せるかまで一緒に決めるためです。"
+  },
+  {
+    "q": "パソコンが苦手でも大丈夫ですか？",
+    "a": "大丈夫です。Googleマップのお店の情報もインスタも、スマホで操作できます。お使いのスマホを一緒に触りながら進めます。"
+  },
+  {
+    "q": "どんなお店が対象ですか？",
+    "a": "山口県内でお店を構えている方です。飲食店、小売店、美容室、整体院など、近くのお客さんが調べて来店する業種を想定しています。店舗を持たない通販だけの事業者さんは、Googleマップを使う場面が少ないため、この伴走ではお受けしていません。"
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "ホーム", item: "https://mt-shindan.com/" },
+    { "@type": "ListItem", position: 2, name: "お店の発信伴走", item: "https://mt-shindan.com/hasshin-support/" },
+  ],
+};
+---
+<BaseLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(crumbs)} slot="head" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} slot="head" />
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .prose :global(h1) { font-size: 32px; margin-top: 0; }
+  /* Section headings were 24px against a 32px H1, so past the first screen
+     the page had almost no scale contrast. A reader described it as "flowing
+     past". These are the only chapter markers on a 8,000px page. */
+  .prose :global(h2) { font-size: clamp(26px, 3.2vw, 32px); margin-top: 0; border-left: 4px solid var(--moss); padding-left: 14px; }
+  .prose :global(.band > .wrap > *:first-child) { margin-top: 0; }
+  .prose :global(ul) { padding-left: 20px; }
+</style>
